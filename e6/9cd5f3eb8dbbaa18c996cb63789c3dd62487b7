@@ -1,0 +1,24 @@
+django_schedule_presets/widgets.py
+  s_4d5480e7cb9b7a::t_9914863f619c06 6,31
+tests/test_schedule_presets.py
+  s_4d5480e7cb9b7a::t_9914863f619c06 24
+  s_4d5480e7cb9b7a::t_1d321938c59806 57-59,93-97
+django_schedule_presets/schedule_util.py
+  s_4d5480e7cb9b7a::t_9914863f619c06 36-40,43,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e69cd5f3eb8dbbaa18c996cb63789c3dd62487b7",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
