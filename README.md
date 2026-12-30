@@ -1,11 +1,22 @@
 # django-schedule-presets
 
-Add daily and weekly shortcuts to a Django form. The schedule stays editable, so you can also type a cron expression or an interval like `48h`.
+[![Tests](https://github.com/ArchiveBox/django-schedule-presets/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ArchiveBox/django-schedule-presets/actions/workflows/tests.yml)
+![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
+
+📅 Add daily and weekly shortcuts to a Django form. The schedule stays editable, so you can also type a cron expression or an interval like `48h`. The [built-in aliases](django_schedule_presets/schedule_util.py) range from minutely to yearly.
 
 ![Daily schedule in a Django form](docs/images/daily.png)
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-schedule-presets.git
+```
+
+```mermaid
+flowchart LR
+    A["Weekly shortcut"] --> B["Editable schedule"]
+    C["Cron or interval"] --> B
+    B --> D["Next run"]
 ```
 
 Add `"django_schedule_presets"` to `INSTALLED_APPS` and render `{{ form.media }}` with your form to load the widget’s CSS and JavaScript.
