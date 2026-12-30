@@ -8,8 +8,8 @@ class ScheduleWidget(forms.TextInput):
     """Editable schedule with local, non-submitting alias shortcuts."""
 
     class Media:
-        css: ClassVar = {"all": ["schedule-presets.css"]}
-        js: ClassVar = [forms.Script("schedule-presets.js", defer=True)]
+        css: ClassVar = {"all": ["django_schedule_presets/schedule-presets.css"]}
+        js: ClassVar = [forms.Script("django_schedule_presets/schedule-presets.js", defer=True)]
 
     def render(self, name, value, attrs=None, renderer=None):
         input_html = super().render(name, value, attrs, renderer)
