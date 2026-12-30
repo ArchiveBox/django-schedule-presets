@@ -88,4 +88,6 @@ def test_schedule_shortcuts_overwrite_without_submitting(live_server):
         page.get_by_role("button", name="Check schedule").click()
         expect(page.locator("output")).to_contain_text("Mon,")
         expect(field).to_have_value("0 3 * * 1")
+        if screenshots:
+            page.locator("form").screenshot(path=Path(screenshots) / "monday.png")
         browser.close()

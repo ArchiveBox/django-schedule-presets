@@ -4,7 +4,9 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-📅 Add daily and weekly shortcuts to a Django form. The schedule stays editable, so you can also type a cron expression or an interval like `48h`. The [built-in aliases](django_schedule_presets/schedule_util.py) range from minutely to yearly.
+📅 When should your app check a feed for new articles? A dropdown works if everyone chooses either daily or weekly. If an editor needs the latest articles before a Monday meeting, they may want to set the exact hour and check when the next import will happen.
+
+This Django form gives the editor **daily** and **weekly** shortcuts and an editable text box. The form checks the schedule and calculates the next date. Your app runs the import at that time.
 
 ![Daily schedule in a Django form](docs/images/daily.png)
 
@@ -19,7 +21,7 @@ flowchart LR
     B --> D["Next run"]
 ```
 
-Add `"django_schedule_presets"` to `INSTALLED_APPS` and render `{{ form.media }}` with your form to load the widget’s CSS and JavaScript.
+Add `"django_schedule_presets"` to `INSTALLED_APPS` in your Django project’s `settings.py`. The **widget** draws the input and shortcuts. Django calls `clean_schedule()` to check the submitted text and display an error if the schedule is invalid.
 
 ```python
 from django import forms
@@ -37,16 +39,23 @@ class ScheduleForm(forms.Form):
             raise forms.ValidationError(str(error)) from error
 ```
 
-Click a shortcut or press Enter on it to fill the field and return focus to the input. The weekly preset resolves to midnight on Sunday.
+In the [example template](tests/templates/schedule.html), `{{ form.media }}` loads the styles and scripts and `{{ form.as_div }}` displays the form fields. Click a shortcut or press Enter on it to fill the field. **Weekly** means midnight on Sunday. You can also type any of the [built-in names](django_schedule_presets/schedule_util.py), from `minutely` to `yearly`.
 
 ![Weekly schedule and next run on mobile](docs/images/weekly.png)
 
-Calculate the next run after a given time with `next_run_for_schedule`.
+For a Monday import, type `0 3 * * 1`. This is a **cron expression**, a calendar rule giving the minute, hour, day of the month, month and weekday. The two stars match every date and month, and `1` selects Monday. The [example form](tests/test_schedule_presets.py) shows the next run at 3 a.m. UTC.
+
+![Checking the next Monday import at 3 a.m. UTC on a phone](docs/images/monday.png)
+
+For a fixed delay, enter `48h` to count 48 elapsed hours from the starting time. Here the server reads the submitted form and calculates the next run from the current time.
 
 ```python
 from django.utils import timezone
 from django_schedule_presets.schedule_util import next_run_for_schedule
 
+form = ScheduleForm(request.GET or None)
 if form.is_valid():
     next_run = next_run_for_schedule(form.cleaned_data["schedule"], timezone.now())
 ```
+
+[Django’s form validation guide](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) explains how the field gets checked, and [croniter on PyPI](https://pypi.org/project/croniter/) ([GitHub](https://github.com/pallets-eco/croniter)) handles the calendar calculations. See [ArchiveBox’s importer form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/importers/forms.py) for how an app saves the next run when someone enables an import.
