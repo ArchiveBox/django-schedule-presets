@@ -66,3 +66,30 @@ flowchart LR
 ![Checking the next Monday import at 3 a.m. UTC on a phone](docs/images/monday.png)
 
 [Django field validation](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) · croniter ([PyPI](https://pypi.org/project/croniter/), [GitHub](https://github.com/pallets-eco/croniter))
+
+## API Reference
+
+[`next_run_for_schedule`](#next_run_for_schedule) · [`ScheduleField`](#schedulefield)
+
+### `next_run_for_schedule`
+
+[`from django_schedule_presets.schedule_util import next_run_for_schedule`](django_schedule_presets/schedule_util.py#L49)
+
+Call from your scheduler with a saved schedule and a starting time. It returns the next run as a datetime.
+
+Cron uses calendar time. An interval such as `48h` counts elapsed hours across clock changes. Your
+scheduler stores the result and starts the job when it is due.
+
+`next_run_for_schedule(schedule: str, after: datetime) -> datetime`
+
+### `ScheduleField`
+
+[`from django_schedule_presets.widgets import ScheduleField`](django_schedule_presets/widgets.py#L28)
+
+Use this form field to accept a preset, a cron expression or an interval. The daily and weekly buttons
+fill the input without submitting the form.
+
+When the user submits, Django validates the schedule and places it in `cleaned_data`. Presets expand
+to cron expressions unless you set `normalize=False`.
+
+`ScheduleField(*, normalize=True, **kwargs)`

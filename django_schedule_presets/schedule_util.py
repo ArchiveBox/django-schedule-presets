@@ -24,6 +24,7 @@ SCHEDULE_ALIASES: dict[str, str] = {
 
 
 def normalize_schedule(schedule: str) -> str:
+    # Trim the schedule and expand a name like `weekly` into a cron expression. Blank input raises `ValueError`.
     normalized = (schedule or "").strip()
     if not normalized:
         raise ValueError("Schedule cannot be empty.")
@@ -32,6 +33,7 @@ def normalize_schedule(schedule: str) -> str:
 
 
 def validate_schedule(schedule: str) -> str:
+    # Return the normalized schedule if it has a future run time. Invalid expressions raise `ValueError`.
     normalized = normalize_schedule(schedule)
     try:
         # Syntax alone accepts dates like February 31. Check the same calendar
@@ -45,6 +47,11 @@ def validate_schedule(schedule: str) -> str:
 
 
 def next_run_for_schedule(schedule: str, after: datetime) -> datetime:
+    """Call from your scheduler with a saved schedule and a starting time. It returns the next run as a datetime.
+
+    Cron uses calendar time. An interval such as `48h` counts elapsed hours across clock changes. Your
+    scheduler stores the result and starts the job when it is due.
+    """
     normalized = normalize_schedule(schedule)
     if interval := HOUR_INTERVAL.fullmatch(normalized):
         delay = timedelta(hours=int(interval[1]))

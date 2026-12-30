@@ -7,7 +7,7 @@ from .schedule_util import validate_schedule
 
 
 class ScheduleWidget(forms.TextInput):
-    """Editable schedule with local, non-submitting alias shortcuts."""
+    # Render an editable schedule with daily and weekly buttons that fill the input without submitting the form.
 
     class Media:
         css: ClassVar = {"all": ["django_schedule_presets/schedule-presets.css"]}
@@ -26,6 +26,13 @@ class ScheduleWidget(forms.TextInput):
 
 
 class ScheduleField(forms.CharField):
+    """Use this form field to accept a preset, a cron expression or an interval. The daily and weekly buttons
+    fill the input without submitting the form.
+
+    When the user submits, Django validates the schedule and places it in `cleaned_data`. Presets expand
+    to cron expressions unless you set `normalize=False`.
+    """
+
     widget = ScheduleWidget
 
     def __init__(self, *, normalize=True, **kwargs):
