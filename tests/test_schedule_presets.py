@@ -11,17 +11,19 @@ from django.utils import timezone
 from playwright.sync_api import expect, sync_playwright
 
 from django_schedule_presets.schedule_util import next_run_for_schedule, validate_schedule
-from django_schedule_presets.widgets import ScheduleWidget
+from django_schedule_presets.widgets import ScheduleField
 
 
 class ScheduleForm(forms.Form):
-    schedule = forms.CharField(widget=ScheduleWidget)
+    schedule = ScheduleField()
 
-    def clean_schedule(self):
-        try:
-            return validate_schedule(self.cleaned_data["schedule"])
-        except ValueError as error:
-            raise forms.ValidationError(str(error)) from error
+
+def test_schedule_field():
+    assert ScheduleField(required=False).clean("") == ""
+    assert ScheduleField(normalize=False).clean(" daily ") == "daily"
+    assert ScheduleField(check_next_run=True).clean("weekly") == "0 0 * * 0"
+    with pytest.raises(forms.ValidationError):
+        ScheduleField().clean("0h")
 
 
 def schedule(request):

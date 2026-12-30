@@ -24,18 +24,11 @@
 
    ```python
    from django import forms
-   from django_schedule_presets.widgets import ScheduleWidget
-   from django_schedule_presets.schedule_util import validate_schedule
+   from django_schedule_presets.widgets import ScheduleField
 
 
    class ScheduleForm(forms.Form):
-       schedule = forms.CharField(widget=ScheduleWidget)
-
-       def clean_schedule(self):
-           try:
-               return validate_schedule(self.cleaned_data["schedule"])
-           except ValueError as error:
-               raise forms.ValidationError(str(error)) from error
+       schedule = ScheduleField()
    ```
 
 4. **[Form template](tests/templates/schedule.html)**
@@ -72,4 +65,4 @@ flowchart LR
 
 ![Checking the next Monday import at 3 a.m. UTC on a phone](docs/images/monday.png)
 
-[Django field validation](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) · [ArchiveBox schedules](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/importers/forms.py) · croniter ([PyPI](https://pypi.org/project/croniter/), [GitHub](https://github.com/pallets-eco/croniter))
+[Django field validation](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) · croniter ([PyPI](https://pypi.org/project/croniter/), [GitHub](https://github.com/pallets-eco/croniter))
