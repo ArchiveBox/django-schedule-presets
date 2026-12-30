@@ -1,0 +1,21 @@
+tests/test_schedule_presets.py
+  s_4d5480e7cb9b7a::t_87cf61fb0c7785 91-92
+README.md
+  s_4d5480e7cb9b7a::t_af31b349776513 7-9,24,42,46-50,56,60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1fa25d6d0ab21250936f3a7110d164faa25970d",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
