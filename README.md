@@ -4,11 +4,11 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-📅 When should your app check a feed for new articles? A dropdown works if everyone chooses either daily or weekly. If an editor needs the latest articles before a Monday meeting, they may want to set the exact hour and check when the next import will happen.
+📅 Your team reviews new [Django announcements](https://www.djangoproject.com/weblog/) every Monday. When should your app check the news feed? A dropdown works if everyone chooses either daily or weekly. To catch weekend posts before the meeting, the editor needs to pick a time on Monday and check the next import date.
 
-This Django form gives the editor **daily** and **weekly** shortcuts and an editable text box. The form checks the schedule and calculates the next date. Your app runs the import at that time.
+This Django form gives the editor **daily** and **weekly** shortcuts and an editable text box. The form checks the schedule and calculates the next date. Pass that date to the part of your app that runs imports.
 
-![Daily schedule in a Django form](docs/images/daily.png)
+![Checking when the next daily import of Django news would run](docs/images/daily.png)
 
 ```sh
 uv add git+https://github.com/ArchiveBox/django-schedule-presets.git

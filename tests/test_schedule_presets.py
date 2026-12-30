@@ -60,6 +60,7 @@ def test_schedule_shortcuts_overwrite_without_submitting(live_server):
         page = browser.new_page(viewport={"width": 600, "height": 400})
         url = f"{live_server.url}/"
         page.goto(url)
+        expect(page.get_by_role("link", name="Django news")).to_have_attribute("href", "https://www.djangoproject.com/rss/weblog/")
         field = page.get_by_label("Schedule:", exact=True)
         field.fill("0 */6 * * *")
         for preset in ("daily", "weekly"):

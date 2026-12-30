@@ -7,6 +7,8 @@
     <style>
         body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #25334a; }
         form { padding: 24px; }
+        h1 { font-size: 1.25rem; margin: 0 0 12px; }
+        a { color: #285b78; }
         label { font-weight: 600; }
         input { font: 16px monospace; padding: 9px; border: 1px solid #96a6b9; border-radius: 5px; }
         button[type=submit] { margin-top: 16px; font: inherit; background: #285b78; color: white; border: none; padding: 7px 16px; border-radius: 5px; }
@@ -15,6 +17,7 @@
 </head>
 <body>
     <form method="get">
+        <h1>Import <a href="https://www.djangoproject.com/rss/weblog/">Django news</a></h1>
         {{ form.as_div }}
         <button type="submit">Check schedule</button>
         {% if next_run %}
