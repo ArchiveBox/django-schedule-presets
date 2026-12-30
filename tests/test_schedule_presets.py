@@ -21,7 +21,7 @@ class ScheduleForm(forms.Form):
 def test_schedule_field():
     assert ScheduleField(required=False).clean("") == ""
     assert ScheduleField(normalize=False).clean(" daily ") == "daily"
-    assert ScheduleField(check_next_run=True).clean("weekly") == "0 0 * * 0"
+    assert ScheduleField().clean("weekly") == "0 0 * * 0"
     with pytest.raises(forms.ValidationError):
         ScheduleField().clean("0h")
 
@@ -54,6 +54,9 @@ def test_next_run_for_schedule():
     assert next_run_for_schedule("48h", after).astimezone(UTC) == after.astimezone(UTC) + timedelta(hours=48)
     with pytest.raises(ValueError):
         validate_schedule("0h")
+    with pytest.raises(ValueError, match="Invalid schedule"):
+        validate_schedule("0 0 31 2 *")
+    assert validate_schedule("0 0 29 2 *") == "0 0 29 2 *"
 
 
 def test_schedule_shortcuts_overwrite_without_submitting(live_server):
@@ -87,6 +90,11 @@ def test_schedule_shortcuts_overwrite_without_submitting(live_server):
         field.fill("0h")
         page.get_by_role("button", name="Check schedule").click()
         expect(page.locator(".errorlist")).to_contain_text("Invalid schedule")
+        field.fill("0 0 31 2 *")
+        page.get_by_role("button", name="Check schedule").click()
+        expect(page.locator(".errorlist")).to_contain_text("Invalid schedule")
+        if screenshots:
+            page.locator("form").screenshot(path=Path(screenshots) / "invalid.png")
         field.fill("0 3 * * 1")
         page.get_by_role("button", name="Check schedule").click()
         expect(page.locator("output")).to_contain_text("Mon,")

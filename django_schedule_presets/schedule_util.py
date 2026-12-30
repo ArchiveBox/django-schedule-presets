@@ -33,15 +33,19 @@ def normalize_schedule(schedule: str) -> str:
 
 def validate_schedule(schedule: str) -> str:
     normalized = normalize_schedule(schedule)
-    if not HOUR_INTERVAL.fullmatch(normalized) and not croniter.is_valid(normalized):
+    try:
+        # Syntax alone accepts dates like February 31. Check the same calendar
+        # calculation the scheduler uses before saving a recurring job.
+        next_run_for_schedule(normalized, datetime.now(UTC))
+    except ValueError as error:
         raise ValueError(
             "Invalid schedule. Use an interval like '48h', an alias like 'daily', or a cron expression like '0 */6 * * *'.",
-        )
+        ) from error
     return normalized
 
 
 def next_run_for_schedule(schedule: str, after: datetime) -> datetime:
-    normalized = validate_schedule(schedule)
+    normalized = normalize_schedule(schedule)
     if interval := HOUR_INTERVAL.fullmatch(normalized):
         delay = timedelta(hours=int(interval[1]))
         # Count elapsed hours across month boundaries and daylight-saving changes.

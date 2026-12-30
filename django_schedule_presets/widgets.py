@@ -1,10 +1,9 @@
 from typing import ClassVar
 
 from django import forms
-from django.utils import timezone
 from django.utils.html import format_html
 
-from .schedule_util import next_run_for_schedule, validate_schedule
+from .schedule_util import validate_schedule
 
 
 class ScheduleWidget(forms.TextInput):
@@ -29,9 +28,8 @@ class ScheduleWidget(forms.TextInput):
 class ScheduleField(forms.CharField):
     widget = ScheduleWidget
 
-    def __init__(self, *, normalize=True, check_next_run=False, **kwargs):
+    def __init__(self, *, normalize=True, **kwargs):
         self.normalize = normalize
-        self.check_next_run = check_next_run
         super().__init__(**kwargs)
 
     def clean(self, value):
@@ -40,8 +38,6 @@ class ScheduleField(forms.CharField):
             return value
         try:
             normalized = validate_schedule(value)
-            if self.check_next_run:
-                next_run_for_schedule(normalized, timezone.now())
         except ValueError as error:
             raise forms.ValidationError(str(error)) from error
         return normalized if self.normalize else value
