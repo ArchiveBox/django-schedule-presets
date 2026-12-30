@@ -1,0 +1,46 @@
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_1350a0acc4496a 1-33,35-40
+  s_4d5480e7cb9b7a::t_98aec8b9e0f151 34
+.gitignore
+  s_4d5480e7cb9b7a::t_1350a0acc4496a 7
+  s_4d5480e7cb9b7a::t_1e27ca2bdec03e 1-6
+django_schedule_presets/widgets.py
+  s_4d5480e7cb9b7a::t_1350a0acc4496a 1-12
+  s_4d5480e7cb9b7a::t_b8a6314f2e8979 13-23
+LICENSE
+  s_4d5480e7cb9b7a::t_342216651f0087 1-21
+README.md
+  s_4d5480e7cb9b7a::t_158d32481c3463 1-41
+django_schedule_presets/schedule_util.py
+  s_4d5480e7cb9b7a::t_849d4f5b886332 1-51
+django_schedule_presets/static/schedule-presets.css
+  s_4d5480e7cb9b7a::t_c8f992f9c1b95f 1-16
+django_schedule_presets/static/schedule-presets.js
+  s_4d5480e7cb9b7a::t_29114c998472c9 1-12
+pyproject.toml
+  s_4d5480e7cb9b7a::t_c4e376fc7972e9 1-32
+tests/settings.py
+  s_4d5480e7cb9b7a::t_23be046040e280 1-10
+tests/templates/schedule.html
+  s_4d5480e7cb9b7a::t_31d54c2050cf33 1-25
+tests/test_schedule_presets.py
+  s_4d5480e7cb9b7a::t_7d55264a16f501 1-91
+uv.lock
+  s_4d5480e7cb9b7a::t_6d4320b346f04b 1-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "584ed2acd33b1eaff1fd517408634ee7cec25c85",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
