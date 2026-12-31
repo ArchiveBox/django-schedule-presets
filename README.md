@@ -4,7 +4,12 @@
 ![Django 5.2+](https://img.shields.io/badge/Django-5.2%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-306998?logo=python&logoColor=white)
 
-📅 Add daily and weekly shortcuts to a Django form. People can also enter a calendar schedule or a fixed interval. The library validates the schedule and calculates the next run time for your app’s scheduler.
+📅 **Let people schedule recurring work and check when it will run next.** Use the same Django field for a daily news import, a weekly report or a backup every 48 hours.
+
+- **Daily** and **Weekly** fill the input and keep it editable. People can adjust the time before saving.
+- **Calendar schedules** use cron, a short expression for dates and times. `0 3 * * 1` means Monday at 3 a.m.
+- **Intervals** count elapsed hours. A `48h` backup stays 48 hours apart across daylight saving changes.
+- **Validation** checks that a future run exists. February 31 triggers a form error. February 29 is valid.
 
 ![Checking when the next daily import of Django news would run](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/daily.png)
 
@@ -45,27 +50,31 @@
    from django.utils import timezone
    from django_schedule_presets.schedule_util import next_run_for_schedule
 
-   next_run = next_run_for_schedule(form.cleaned_data["schedule"], timezone.now())
+   if form.is_valid():
+       next_run = next_run_for_schedule(form.cleaned_data["schedule"], timezone.localtime())
    ```
 
-```mermaid
-flowchart LR
-    A["Weekly shortcut"] --> B["Editable schedule"]
-    C["Cron or interval"] --> B
-    B --> D["Next run"]
-```
-
-- **Daily** means midnight each day. **Weekly** means midnight on Sunday.
-- [Built-in names](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py) range from `minutely` to `yearly`.
+| [Schedule](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py) | Next run in the starting time’s time zone |
+|---|---|
+| `minutely` or `hourly` | Start of the next minute or hour |
+| `daily` or `weekly` | Midnight each day or each Sunday |
+| `monthly` or `yearly` | Midnight on the first day of the month or year |
+| `0 */6 * * *` | Midnight, 6 a.m., noon or 6 p.m. |
+| `48h` | 48 hours later |
 
 ![Weekly schedule and next run on mobile](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/weekly.png)
 
-- **Cron** specifies calendar times. `0 3 * * 1` means every Monday at 3 a.m.
-- **Intervals** count elapsed hours. `48h` means 48 hours after the starting time, including across daylight saving changes.
+For a Monday report, enter `0 3 * * 1` and display the next run alongside the form.
 
 ![Checking the next Monday import at 3 a.m. UTC on a phone](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/monday.png)
 
+If a date never occurs, the field keeps the submitted schedule visible so the user can correct it.
+
+![The schedule field rejects February 31 and suggests valid formats](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/invalid.png)
+
 [Django field validation](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) · croniter ([PyPI](https://pypi.org/project/croniter/), [GitHub](https://github.com/pallets-eco/croniter))
+
+[ArchiveBox import schedule form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/importers/forms.py) · [Scheduled imports](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/importers/service.py)
 
 ## API Reference
 
@@ -99,4 +108,6 @@ fill the input without submitting the form.
 When the user submits, Django validates the schedule and places it in `cleaned_data`. Presets expand
 to cron expressions unless you set `normalize=False`.
 
-`ScheduleField(*, normalize=True, **kwargs)`
+- `ScheduleField().clean("weekly")` returns `"0 0 * * 0"` for a scheduler that accepts cron.
+- `ScheduleField(normalize=False).clean("weekly")` keeps `"weekly"` for a readable schedule.
+- `ScheduleField(required=False)` accepts a blank schedule.
