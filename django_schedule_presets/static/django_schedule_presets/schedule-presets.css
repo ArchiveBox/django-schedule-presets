@@ -1,5 +1,4 @@
 .schedule-presets {
-    --schedule-accent: var(--abx-accent, var(--link-fg, #285b78));
     display: grid;
     container-type: inline-size;
     gap: 8px;
@@ -29,7 +28,7 @@
     font: inherit;
     color: inherit;
     background: var(--body-bg, white);
-    border: 1px solid var(--abx-line, #bfcbd8);
+    border: 1px solid var(--schedule-line, #bfcbd8);
     border-radius: 6px;
 }
 .schedule-presets .schedule-presets-advanced input {
@@ -39,7 +38,7 @@
 }
 .schedule-presets .schedule-presets-row button, .schedule-presets-advanced a {
     cursor: pointer;
-    color: var(--schedule-accent);
+    color: var(--schedule-accent, var(--link-fg, #285b78));
     font: inherit;
     font-size: 13px;
     white-space: nowrap;
@@ -64,7 +63,7 @@
 }
 .schedule-presets-row button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
 .schedule-presets-row button:hover { text-decoration: underline; }
-.schedule-presets :is(button, input, select):focus-visible { outline: 2px solid var(--schedule-accent); outline-offset: 1px; }
+.schedule-presets :is(button, input, select):focus-visible { outline: 2px solid var(--schedule-accent, var(--link-fg, #285b78)); outline-offset: 1px; }
 .schedule-presets [hidden] { display: none; }
 
 @container (max-width: 440px) {
