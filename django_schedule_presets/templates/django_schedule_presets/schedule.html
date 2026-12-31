@@ -1,0 +1,36 @@
+<span class="schedule-presets">
+    <span class="schedule-presets-row" hidden>
+        <select aria-label="Repeat interval" data-repeat>
+            <option value="">{% if widget.required %}Choose frequency{% else %}No repeat{% endif %}</option>
+            <option value="hourly">Hourly</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="custom">Custom</option>
+        </select>
+        <select aria-label="Day of week" data-day hidden>
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4">Thursday</option>
+            <option value="5">Friday</option>
+            <option value="6">Saturday</option>
+            <option value="0">Sunday</option>
+        </select>
+        <span data-clock hidden>
+            at <input type="time" aria-label="Time of day"{% if widget.attrs.id %} list="{{ widget.attrs.id }}_times"{% endif %}>
+            {% if widget.attrs.id %}
+                <datalist id="{{ widget.attrs.id }}_times">
+                    <option value="06:00"></option>
+                    <option value="09:00"></option>
+                    <option value="12:00"></option>
+                    <option value="18:00"></option>
+                </datalist>
+            {% endif %}
+        </span>
+        <button type="button" aria-expanded="true">Advanced</button>
+    </span>
+    <span class="schedule-presets-advanced">
+        {% include "django/forms/widgets/text.html" %}
+        <a href="https://crontab.guru/" target="_blank" rel="noopener">Cron Format Helper <span aria-hidden="true">↗</span></a>
+    </span>
+</span>

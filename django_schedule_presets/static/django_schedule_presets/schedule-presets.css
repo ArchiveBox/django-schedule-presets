@@ -1,16 +1,73 @@
 .schedule-presets {
-    display: inline-block;
-    position: relative;
-    width: 100%;
+    --schedule-accent: var(--abx-accent, var(--link-fg, #285b78));
+    display: grid;
+    container-type: inline-size;
+    gap: 8px;
     min-width: 0;
-    padding-top: 1.4em;
+    width: 100%;
+    font: 14px/1.4 system-ui, sans-serif;
+}
+.schedule-presets-row, .schedule-presets-advanced, .schedule-presets [data-clock] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.schedule-presets [data-clock] { flex-wrap: nowrap; }
+/* Admin forms often make every select full-width. Let the selected
+   frequency and day share a row, even inside those forms. */
+.schedule-presets .schedule-presets-row select { flex-basis: max-content; }
+.schedule-presets .schedule-presets-row :is(select, input),
+.schedule-presets .schedule-presets-advanced input {
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 5px 9px;
+    min-height: 0;
+    height: 36px;
     box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+    background: var(--body-bg, white);
+    border: 1px solid var(--abx-line, #bfcbd8);
+    border-radius: 6px;
 }
-.schedule-presets > input { width: 100%; box-sizing: border-box; }
-.schedule-presets-shortcuts { position: absolute; top: 0; right: 0; display: flex; gap: .35em; }
-.schedule-presets .schedule-presets-shortcuts button {
-    margin: 0; padding: 0; border: 0; background: none;
-    color: var(--link-fg, #417690); font: inherit; font-size: 11px;
-    line-height: 1.3; cursor: pointer;
+.schedule-presets .schedule-presets-advanced input {
+    flex: 1 1 175px;
+    max-width: 310px;
+    font-family: ui-monospace, monospace;
 }
-.schedule-presets .schedule-presets-shortcuts button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.schedule-presets .schedule-presets-row button, .schedule-presets-advanced a {
+    cursor: pointer;
+    color: var(--schedule-accent);
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.schedule-presets .schedule-presets-row button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 4px;
+    margin: 0;
+    min-height: 34px;
+    background: none;
+    border: 0;
+}
+.schedule-presets-row button::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+.schedule-presets-row button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.schedule-presets-row button:hover { text-decoration: underline; }
+.schedule-presets :is(button, input, select):focus-visible { outline: 2px solid var(--schedule-accent); outline-offset: 1px; }
+.schedule-presets [hidden] { display: none; }
+
+@container (max-width: 440px) {
+    .schedule-presets .schedule-presets-advanced input { flex-basis: 100%; max-width: none; }
+    .schedule-presets .schedule-presets-row select { field-sizing: content; }
+}
