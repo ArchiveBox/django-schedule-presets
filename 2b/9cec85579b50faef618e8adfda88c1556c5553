@@ -1,0 +1,33 @@
+tests/test_schedule_presets.py
+  s_5417c6eeda1296::t_edcb8a68e9f76a 122,136,145,158,175
+  s_5417c6eeda1296::t_0500c8b15e54ac 43-44,71-75,79,82-83,85-90,92,101,128-135,137-138,140,156,161-163,171-172,174,177
+  s_5417c6eeda1296::t_6570a3a403c0e3 117-121,123-127,139,141-144,146-155,157,159-160,164-170,173,176,178-182
+django_schedule_presets/static/django_schedule_presets/schedule-presets.js
+  s_5417c6eeda1296::t_3e6021c02b2abc 2-5,12,18,48-54,59,68-69,77-90,94-95
+  s_5417c6eeda1296::t_0aef0229b3a513 6-11,13-17,19-47,55-58,60-67,70-76,91-93
+django_schedule_presets/templates/django_schedule_presets/schedule.html
+  s_5417c6eeda1296::t_3e6021c02b2abc 1-2,9,11-18,31,34-36
+  s_5417c6eeda1296::t_63df3e7b696dee 3-8,10,19-30,32-33
+django_schedule_presets/widgets.py
+  s_5417c6eeda1296::t_3e6021c02b2abc 9,17-18
+django_schedule_presets/static/django_schedule_presets/schedule-presets.css
+  s_5417c6eeda1296::t_001ad38f7ec7f9 2-3,6,8-9,15,24,29,39,41-42,44,46,49,52,56
+  s_5417c6eeda1296::t_bd8bcfee9fbc19 4,69-72
+  s_5417c6eeda1296::t_c092a2c296b66e 5,10-14,16-21,23,25-27,30-38,40,43,45,47-48,50-51,53-55,57-63,65-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b9cec85579b50faef618e8adfda88c1556c5553",
+  "prompts": {},
+  "sessions": {
+    "s_5417c6eeda1296": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cdb7-8314-7dd3-81be-4004fa6d3c88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
