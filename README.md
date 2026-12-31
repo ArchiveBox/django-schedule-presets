@@ -6,7 +6,7 @@
 
 📅 Add daily and weekly shortcuts to a Django form. People can also enter a calendar schedule or a fixed interval. The library validates the schedule and calculates the next run time for your app’s scheduler.
 
-![Checking when the next daily import of Django news would run](docs/images/daily.png)
+![Checking when the next daily import of Django news would run](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/daily.png)
 
 1. **Install**
 
@@ -31,7 +31,7 @@
        schedule = ScheduleField()
    ```
 
-4. **[Form template](tests/templates/schedule.html)**
+4. **[Form template](https://github.com/ArchiveBox/django-schedule-presets/blob/main/tests/templates/schedule.html)**
 
    ```django
    {{ form.media }}
@@ -39,7 +39,7 @@
    {{ form.schedule }}
    ```
 
-5. **`views.py` · [Next run](tests/test_schedule_presets.py) after form validation**
+5. **`views.py` · [Next run](https://github.com/ArchiveBox/django-schedule-presets/blob/main/tests/test_schedule_presets.py) after form validation**
 
    ```python
    from django.utils import timezone
@@ -56,14 +56,14 @@ flowchart LR
 ```
 
 - **Daily** means midnight each day. **Weekly** means midnight on Sunday.
-- [Built-in names](django_schedule_presets/schedule_util.py) range from `minutely` to `yearly`.
+- [Built-in names](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py) range from `minutely` to `yearly`.
 
-![Weekly schedule and next run on mobile](docs/images/weekly.png)
+![Weekly schedule and next run on mobile](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/weekly.png)
 
 - **Cron** specifies calendar times. `0 3 * * 1` means every Monday at 3 a.m.
 - **Intervals** count elapsed hours. `48h` means 48 hours after the starting time, including across daylight saving changes.
 
-![Checking the next Monday import at 3 a.m. UTC on a phone](docs/images/monday.png)
+![Checking the next Monday import at 3 a.m. UTC on a phone](https://raw.githubusercontent.com/ArchiveBox/django-schedule-presets/main/docs/images/monday.png)
 
 [Django field validation](https://docs.djangoproject.com/en/5.2/ref/forms/validation/) · croniter ([PyPI](https://pypi.org/project/croniter/), [GitHub](https://github.com/pallets-eco/croniter))
 
@@ -73,14 +73,14 @@ flowchart LR
 
 ### `ScheduleWidget`
 
-Django renders this [text input](django_schedule_presets/widgets.py) for `ScheduleField`.
-Include `{{ form.media }}` to load the [shortcut buttons](django_schedule_presets/static/django_schedule_presets/schedule-presets.js).
+Django renders this [text input](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py) for `ScheduleField`.
+Include `{{ form.media }}` to load the [shortcut buttons](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/static/django_schedule_presets/schedule-presets.js).
 Selecting a preset fills the input, fires `input` and `change` events, and returns focus to the
 field so the user can edit the schedule before submitting.
 
 ### `next_run_for_schedule`
 
-[`from django_schedule_presets.schedule_util import next_run_for_schedule`](django_schedule_presets/schedule_util.py#L49)
+[`from django_schedule_presets.schedule_util import next_run_for_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L49)
 
 Call from your scheduler with a saved schedule and a starting time. It returns the next run as a datetime.
 
@@ -91,7 +91,7 @@ scheduler stores the result and starts the job when it is due.
 
 ### `ScheduleField`
 
-[`from django_schedule_presets.widgets import ScheduleField`](django_schedule_presets/widgets.py#L28)
+[`from django_schedule_presets.widgets import ScheduleField`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py#L28)
 
 Use this form field to accept a preset, a cron expression or an interval. The daily and weekly buttons
 fill the input without submitting the form.
