@@ -82,17 +82,35 @@
 
 ## API Reference
 
-[`ScheduleWidget`](#schedulewidget) · [`next_run_for_schedule`](#next_run_for_schedule) · [`ScheduleField`](#schedulefield)
+[`ScheduleWidget`](#schedulewidget) · [`normalize_schedule`](#normalize_schedule) · [`validate_schedule`](#validate_schedule) · [`next_run_for_schedule`](#next_run_for_schedule) · [`ScheduleField`](#schedulefield)
 
 ### `ScheduleWidget`
 
 Include `{{ form.media }}` for the [schedule controls](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/static/django_schedule_presets/schedule-presets.js). The [form field](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py) shows the relevant day and time choices for each frequency. **Advanced** reveals the editable expression.
 
+### `normalize_schedule`
+
+[`from django_schedule_presets.schedule_util import normalize_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L26)
+
+Trim the schedule and expand a name like `weekly` into a cron expression. Blank input raises `ValueError`.
+
+`normalize_schedule(schedule: str) -> str`
+
+### `validate_schedule`
+
+[`from django_schedule_presets.schedule_util import validate_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L35)
+
+Return the normalized schedule if it has a future run time. Invalid expressions raise `ValueError`.
+
+`validate_schedule(schedule: str) -> str`
+
 ### `next_run_for_schedule`
 
 [`from django_schedule_presets.schedule_util import next_run_for_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L49)
 
-Calculate the next run from a schedule and a starting time. Calendar schedules follow local clock time. A fixed interval such as `48h` stays 48 hours apart across daylight saving changes. The application’s scheduler starts the job when it’s due.
+Calculate the next run from a schedule and a starting time. Calendar schedules follow local clock time. A
+fixed interval such as `48h` stays 48 hours apart across daylight saving changes. The application’s scheduler
+starts the job when it’s due.
 
 `next_run_for_schedule(schedule: str, after: datetime) -> datetime`
 
@@ -100,8 +118,11 @@ Calculate the next run from a schedule and a starting time. Calendar schedules f
 
 [`from django_schedule_presets.widgets import ScheduleField`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py#L16)
 
-Accept a preset, a cron expression or an interval. After validation, `cleaned_data` contains the schedule. Set `normalize=False` to keep a preset name instead of converting it to cron.
+Accept a preset, a cron expression or an interval. After validation, `cleaned_data` contains the schedule.
+Set `normalize=False` to keep a preset name instead of converting it to cron.
 
 - `ScheduleField().clean("weekly")` returns `"0 0 * * 0"` for a scheduler that accepts cron.
 - `ScheduleField(normalize=False).clean("weekly")` keeps `"weekly"` for a readable schedule.
 - `ScheduleField(required=False)` accepts a blank schedule.
+
+`ScheduleField(*, normalize=True, **kwargs)`

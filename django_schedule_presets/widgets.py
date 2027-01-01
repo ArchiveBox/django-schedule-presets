@@ -14,11 +14,12 @@ class ScheduleWidget(forms.TextInput):
 
 
 class ScheduleField(forms.CharField):
-    """Use this form field to accept a preset, a cron expression or an interval. The shortcuts update
-    the editable schedule without submitting the form.
+    """Accept a preset, a cron expression or an interval. After validation, `cleaned_data` contains the schedule.
+    Set `normalize=False` to keep a preset name instead of converting it to cron.
 
-    When the user submits, Django validates the schedule and places it in `cleaned_data`. Presets expand
-    to cron expressions unless you set `normalize=False`.
+    - `ScheduleField().clean("weekly")` returns `"0 0 * * 0"` for a scheduler that accepts cron.
+    - `ScheduleField(normalize=False).clean("weekly")` keeps `"weekly"` for a readable schedule.
+    - `ScheduleField(required=False)` accepts a blank schedule.
     """
 
     widget = ScheduleWidget
