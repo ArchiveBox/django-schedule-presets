@@ -82,17 +82,13 @@
 
 ## API Reference
 
-[`ScheduleWidget`](#schedulewidget) · [`normalize_schedule`](#normalize_schedule) · [`validate_schedule`](#validate_schedule) · [`next_run_for_schedule`](#next_run_for_schedule) · [`ScheduleField`](#schedulefield)
-
-### `ScheduleWidget`
-
-Include `{{ form.media }}` for the [schedule controls](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/static/django_schedule_presets/schedule-presets.js). The [form field](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py) shows the relevant day and time choices for each frequency. **Advanced** reveals the editable expression.
+[`normalize_schedule`](#normalize_schedule) · [`validate_schedule`](#validate_schedule) · [`next_run_for_schedule`](#next_run_for_schedule) · [`ScheduleWidget`](#schedulewidget) · [`ScheduleField`](#schedulefield)
 
 ### `normalize_schedule`
 
 [`from django_schedule_presets.schedule_util import normalize_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L26)
 
-```text
+```python
 def normalize_schedule(schedule: str) -> str: ...
 ```
 
@@ -102,7 +98,7 @@ Trim the schedule and expand a name like `weekly` into a cron expression. Blank 
 
 [`from django_schedule_presets.schedule_util import validate_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L35)
 
-```text
+```python
 def validate_schedule(schedule: str) -> str: ...
 ```
 
@@ -112,7 +108,7 @@ Return the normalized schedule if it has a future run time. Invalid expressions 
 
 [`from django_schedule_presets.schedule_util import next_run_for_schedule`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/schedule_util.py#L49)
 
-```text
+```python
 def next_run_for_schedule(schedule: str, after: datetime) -> datetime: ...
 ```
 
@@ -120,13 +116,24 @@ Calculate the next run from a schedule and a starting time. Calendar schedules f
 fixed interval such as `48h` stays 48 hours apart across daylight saving changes. The application’s scheduler
 starts the job when it’s due.
 
+### `ScheduleWidget`
+
+[`from django_schedule_presets.widgets import ScheduleWidget`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py#L8)
+
+```python
+class ScheduleWidget(forms.TextInput): ...
+```
+
+Include `{{ form.media }}` for the [schedule controls](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/static/django_schedule_presets/schedule-presets.js). The [form field](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py) shows the relevant day and time choices for each frequency. **Advanced** reveals the editable expression.
+
 ### `ScheduleField`
 
-[`from django_schedule_presets.widgets import ScheduleField`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py#L16)
+[`from django_schedule_presets.widgets import ScheduleField`](https://github.com/ArchiveBox/django-schedule-presets/blob/main/django_schedule_presets/widgets.py#L18)
 
-```text
+```python
 class ScheduleField(forms.CharField):
     def __init__(self, *, normalize=True, **kwargs): ...
+
     def clean(self, value): ...
 ```
 
